@@ -1,0 +1,11 @@
+{
+  "pedido": "Compará las ventas de enero y febrero de 2030. Calculá la variación por producto y citá las fuentes.",
+  "thread_id": "daf7c23b-d946-4eec-9fb6-9e7902c711bd",
+  "job_id": "7ecbc1e0-419e-479f-8e1e-b2b35e07678a",
+  "status": "FAILED",
+  "result": null,
+  "error": "No se pudo completar el informe de ventas.",
+  "created_at": "2026-12-03T15:28:24.674363Z",
+  "started_at": "2026-12-03T15:28:24.697386Z",
+  "finished_at": "2026-12-03T15:28:45.318396Z"
+}

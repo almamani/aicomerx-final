@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+.venv/
+.venv-phoenix/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+*.pyc
+
+data/*.db
+data/*.db-*
+.rag/
