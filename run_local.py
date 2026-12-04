@@ -68,6 +68,10 @@ def main() -> None:
     if puerto_activo(8002):
         raise RuntimeError("El puerto 8002 ya está ocupado. Detené la API anterior.")
 
+    falta_indice = not (ROOT / ".rag" / "procedimiento.json").is_file()
+    if falta_indice and not (ROOT / "procedimiento_comercial.md").is_file():
+        raise RuntimeError("Falta procedimiento_comercial.md en la raíz del proyecto.")
+
     python = preparar_entorno(".venv", "requirements.txt")
     subprocess.run(
         [python, "-c", "from settings import llm; import os; "
@@ -77,7 +81,7 @@ def main() -> None:
     )
     # El seed preserva las filas existentes. El índice se genera solo si falta.
     subprocess.run([python, "setup_db.py"], cwd=ROOT, check=True)
-    if not (ROOT / ".rag" / "procedimiento.json").is_file():
+    if falta_indice:
         subprocess.run(
             [python, "rag_procedimiento.py", "indexar", "procedimiento_comercial.md"],
             cwd=ROOT,
@@ -91,8 +95,9 @@ def main() -> None:
         else:
             phoenix_python = preparar_entorno(".venv-phoenix", "requirements-phoenix.txt")
             procesos["Phoenix"] = subprocess.Popen(
-                [phoenix_python, "-m", "phoenix.server.main", "serve", "--host", HOST],
+                [phoenix_python, "-m", "phoenix.server.main", "serve"],
                 cwd=ROOT,
+                env={**os.environ, "PHOENIX_HOST": HOST, "PHOENIX_PORT": "6006"},
             )
             esperar_puerto("Phoenix", 6006, procesos["Phoenix"])
 
